@@ -1,0 +1,70 @@
+import discord
+from discord.ext import commands
+import os, random, requests
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'✅ Bot conectado como {bot.user}')
+
+
+consejos = [
+    "Usa bolsas que sean reutilizadas en lugar de bolsas plasticas",
+    "Reduce el tiempo que lleves para cepillarte los dientes, asi no gastaras tanta agua",
+    "Compra menos ropa y reutiliza, asi resudiras los residuos que genera la creacion de ropa",
+    "Reutiliza envases de plasticos",
+    "Usa bicicleta o ve a lugares caminando",
+    "No dejes mucho tiempo la luz prendida",
+    "Cuida y no mates plantas",
+]
+
+
+resid = [
+    "compra productos que sean servidos en granel para poder evitar los residuos",
+    "Compra alimentos frescos para evitar los alimentos procesados",
+    "Lleva tu propia bolsa de supermercado",
+    "Usa botella en vez de vasos de plastico",
+    "Reutiliza frascos",
+    
+]
+
+
+tutoriales = [
+    "https://youtu.be/C_f9zC5l3ww",
+    "https://youtu.be/zqvB5AtVujw",
+    "https://youtu.be/Hj2q8IhUhPM",
+    "https://youtu.be/BtsC-K4uWZQ",
+]
+
+
+dats = [
+    "cada año se arrojan 6000 millones de kg de basura al océano",
+    "Cada año se mata más de 1 millón de aves marinas",
+    "Cualquier pieza de plástico tarda al menos 450 años en descomponerse.",
+    "59 de las especies viven en el suelo, el cual se está volviendo estéril por la contaminación.",
+]
+
+
+
+@bot.command()
+async def consejo(ctx):
+    await ctx.send(random.choice(consejos))
+
+@bot.command()
+async def residuos(ctx):
+    await ctx.send(random.choice(resid))
+    
+
+@bot.command()
+async def tutorial(ctx):
+    await ctx.send(f"📌 Tutorial recomendado:\n{random.choice(tutoriales)}")
+
+@bot.command()
+async def datos(ctx):
+    await ctx.send(random.choice(dats))
+
+bot.run("M")
